@@ -1,0 +1,415 @@
+/*
+  Stylesheet global para Movi Tracker (Front-End apenas)
+  - Paleta: azul (primário) e roxo (secundário)
+  - Visual clínico: muito branco, cinzas leves, sombras discretas
+  - Legibilidade, espaçamento e responsividade em foco
+*/
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #2563eb; /* azul */
+  --color-primary-600: #2563eb;
+  --color-primary-500: #3b82f6;
+  --color-secondary: #7c3aed; /* roxo */
+  --color-secondary-600: #7c3aed;
+  --color-bg: #f3f6fb; /* fundo mais claro e clínico */
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #e2e8f0;
+  --shadow-1: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --focus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  --gradient: linear-gradient(135deg, #60a5fa 0%, #7c3aed 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+  color: var(--color-text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, rgba(59, 130, 246, 0.10), transparent 50%),
+    radial-gradient(900px 500px at 110% -10%, rgba(124, 58, 237, 0.08), transparent 50%),
+    var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: 72px; /* offset do header fixo */
+}
+
+/* Containers */
+.container {
+  max-width: 1200px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card, .clinic-card, .welcome-card, .info-card, .service-card, .stat-card, .patient-list, .quick-actions, .contact-section {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  padding: 1.5rem;
+}
+
+.centered-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient);
+  padding: 20px 0;
+}
+
+.panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+}
+
+/* Auth pages */
+.auth-page {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+}
+
+.auth-card {
+  position: relative;
+  max-width: 560px;
+  padding: 2.25rem;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+.auth-card:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59,130,246,.35), rgba(124,58,237,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.auth-card .auth-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.auth-card .auth-header h1 { color: var(--color-primary-600); }
+.auth-card .auth-header p { margin: 0; }
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: #ffffffcc;
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000;
+}
+
+.site-header .header-inner {
+  max-width: 1200px;
+  height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--color-primary-600);
+  letter-spacing: -0.02em;
+}
+
+.brand .logo-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 18px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.main-nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.main-nav a:hover { background: #eef2ff; }
+
+/* Tipografia */
+h1, h2, h3, h4 {
+  margin: 0 0 0.75rem 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; color: var(--color-primary-600); }
+h4 { font-size: 1.1rem; }
+
+p { color: var(--color-text-muted); line-height: 1.6; margin: 0 0 0.75rem 0; }
+
+.subtitle { color: var(--color-text-muted); }
+
+/* Links e botões */
+a { color: var(--color-primary-600); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--color-primary-600);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.30); filter: brightness(1.02); }
+.btn:focus-visible { outline: none; box-shadow: var(--focus); }
+
+.btn-secondary { background: var(--color-secondary-600); }
+.btn-secondary:hover { box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35); }
+
+.btn-success { background: #22c55e; }
+.btn-success:hover { background: #16a34a; box-shadow: 0 8px 18px rgba(34, 197, 94, 0.35); }
+
+.btn-warning { background: #f59e0b; color: #111827; }
+.btn-warning:hover { background: #d97706; box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35); }
+
+.logout-btn, .back-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover, .back-btn:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+
+/* Formulários */
+.form-group { margin-bottom: 1rem; }
+
+label { display: block; margin-bottom: 6px; color: var(--color-text); font-weight: 600; }
+
+input[type="text"], input[type="email"], input[type="password"], select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.20);
+}
+
+.help, .tipo-info { background: #f1f5f9; border-radius: var(--radius-sm); padding: 10px; color: var(--color-text-muted); }
+
+.sucesso { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 10px; }
+.erro { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 10px; }
+
+/* Grid utilitários */
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Seções genéricas */
+.section {
+  padding: 56px 0;
+}
+
+.section .section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section .section-header p { max-width: 720px; margin: 0.5rem auto 0; }
+
+/* Hero */
+.hero {
+  position: relative;
+  background: #fff;
+}
+
+.hero .hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero .copy h1 { font-size: 2.25rem; }
+.hero .copy p { font-size: 1.1rem; }
+
+.hero .media {
+  min-height: 300px;
+  border-radius: var(--radius-lg);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-1);
+}
+
+@media (max-width: 900px) {
+  .hero .hero-inner { grid-template-columns: 1fr; }
+}
+
+/* Cards específicos */
+.team-card, .service-card, .testimonial-card {
+  text-align: center;
+}
+
+.team-card img {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-1);
+}
+
+.service-card .icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  background: #eef2ff;
+  color: #1e40af;
+  font-size: 22px;
+}
+
+.testimonial-card {
+  text-align: left;
+}
+
+.testimonial-card .quote {
+  font-style: italic;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  background: #ffffff;
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.site-footer .brand { color: var(--color-primary-600); }
+.site-footer a { color: var(--color-text-muted); }
+.site-footer a:hover { color: var(--color-primary-600); }
+
+/* Tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+thead th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+tbody td { padding: 12px 14px; border-top: 1px solid var(--color-border); color: var(--color-text); }
+
+.table-responsive { width: 100%; overflow-x: auto; }
+
+/* Utilitários */
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Páginas específicas: landing centralizada */
+.landing-container { text-align: center; max-width: 520px; width: 92%; }
+.landing-logo { font-size: 2.25rem; color: #fff; font-weight: 800; }
+.landing-logo .accent { color: #e0e7ff; }
+.btn-group { margin-top: 1.5rem; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .main-nav { display: none; } /* versão simples sem menu mobile por enquanto */
+  .btn { width: 100%; text-align: center; }
+}
+
+/* Clínica page spacing refinements */
+.clinic-card { margin-bottom: 28px; }
+.info-grid { margin-bottom: 28px; }
+.services-grid { margin-bottom: 28px; }
+.contact-section { margin-top: 28px; }
+
+
